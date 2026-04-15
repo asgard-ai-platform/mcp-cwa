@@ -1,0 +1,37 @@
+[project]
+name = "mcp-cwa"
+version = "0.1.0"
+description = "MCP server for CWA (中央氣象署) open data API — 36 tools across 7 weather data categories"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Asgard AI Platform" }]
+keywords = ["mcp", "cwa", "weather", "taiwan", "ai-agent", "claude"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = ["requests", "mcp>=1.6", "pydantic"]
+
+[project.urls]
+Homepage = "https://github.com/asgard-ai-platform/mcp-cwa"
+Repository = "https://github.com/asgard-ai-platform/mcp-cwa"
+Issues = "https://github.com/asgard-ai-platform/mcp-cwa/issues"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+mcp-cwa = "mcp_server:main"
+
+[tool.setuptools]
+py-modules = ["mcp_server", "app"]
+
+[tool.setuptools.packages.find]
+include = ["config*", "tools*"]

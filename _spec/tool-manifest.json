@@ -1,0 +1,309 @@
+{
+  "server": "mcp-cwa",
+  "version": "0.1.0",
+  "description": "CWA (中央氣象署) Open Data API MCP Server",
+  "total_tools": 36,
+  "categories": [
+    {
+      "name": "forecast",
+      "label": "預報",
+      "file": "tools/forecast_tools.py",
+      "tools": [
+        {
+          "name": "get_weather_forecast_36h",
+          "dataset_id": "F-C0032-001",
+          "description": "今明36小時天氣預報",
+          "params": ["location_name?", "element_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_township_forecast_3day",
+          "dataset_id": "F-D0047-*",
+          "description": "鄉鎮天氣預報（3天）— 依縣市動態路由",
+          "params": ["county", "location_name?", "element_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_township_forecast_1week",
+          "dataset_id": "F-D0047-*",
+          "description": "鄉鎮天氣預報（1週）— 依縣市動態路由",
+          "params": ["county", "location_name?", "element_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_all_township_forecast",
+          "dataset_id": "F-D0047-093",
+          "description": "全臺鄉鎮天氣預報",
+          "params": ["location_name?", "element_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_tidal_forecast",
+          "dataset_id": "F-A0021-001",
+          "description": "潮汐預報",
+          "params": ["location_name?", "time_from?", "time_to?"],
+          "read_only": true
+        },
+        {
+          "name": "get_cold_injury_forecast_5day",
+          "dataset_id": "F-A0085-002",
+          "description": "低溫傷害預報（5天）",
+          "params": ["location_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_cold_injury_forecast_72h",
+          "dataset_id": "F-A0085-003",
+          "description": "低溫傷害預報（72小時）",
+          "params": ["location_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_temp_diff_forecast_5day",
+          "dataset_id": "F-A0085-004",
+          "description": "溫差預報（5天）",
+          "params": ["location_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_temp_diff_forecast_72h",
+          "dataset_id": "F-A0085-005",
+          "description": "溫差預報（72小時）",
+          "params": ["location_name?"],
+          "read_only": true
+        }
+      ]
+    },
+    {
+      "name": "observation",
+      "label": "觀測",
+      "file": "tools/observation_tools.py",
+      "tools": [
+        {
+          "name": "get_weather_observation",
+          "dataset_id": "O-A0001-001",
+          "description": "現在天氣觀測報告",
+          "params": ["station_name?", "county_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_rainfall_observation",
+          "dataset_id": "O-A0002-001",
+          "description": "自動雨量站觀測資料",
+          "params": ["station_name?", "county_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_weather_observation_10min",
+          "dataset_id": "O-A0003-001",
+          "description": "現在天氣觀測報告-10分鐘",
+          "params": ["station_name?", "county_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_uv_index",
+          "dataset_id": "O-A0005-001",
+          "description": "紫外線指數",
+          "params": ["station_name?", "county_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_ozone_observation",
+          "dataset_id": "O-A0006-002",
+          "description": "臭氧觀測資料",
+          "params": ["station_name?", "county_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_marine_observation_48h",
+          "dataset_id": "O-B0075-001",
+          "description": "海象觀測資料-48小時",
+          "params": ["station_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_marine_observation_30day",
+          "dataset_id": "O-B0075-002",
+          "description": "海象觀測資料-30天",
+          "params": ["station_name?"],
+          "read_only": true
+        }
+      ]
+    },
+    {
+      "name": "earthquake",
+      "label": "地震",
+      "file": "tools/earthquake_tools.py",
+      "tools": [
+        {
+          "name": "get_tsunami_info",
+          "dataset_id": "E-A0014-001",
+          "description": "海嘯資訊",
+          "params": ["limit?"],
+          "read_only": true
+        },
+        {
+          "name": "get_significant_earthquake",
+          "dataset_id": "E-A0015-001",
+          "description": "顯著有感地震報告",
+          "params": ["limit?"],
+          "read_only": true
+        },
+        {
+          "name": "get_significant_earthquake_en",
+          "dataset_id": "E-A0015-002",
+          "description": "顯著有感地震報告（英文）",
+          "params": ["limit?"],
+          "read_only": true
+        },
+        {
+          "name": "get_local_earthquake",
+          "dataset_id": "E-A0016-001",
+          "description": "小區域有感地震報告",
+          "params": ["limit?"],
+          "read_only": true
+        },
+        {
+          "name": "get_local_earthquake_en",
+          "dataset_id": "E-A0016-002",
+          "description": "小區域有感地震報告（英文）",
+          "params": ["limit?"],
+          "read_only": true
+        }
+      ]
+    },
+    {
+      "name": "climate",
+      "label": "氣候",
+      "file": "tools/climate_tools.py",
+      "tools": [
+        {
+          "name": "get_climate_observation_30day",
+          "dataset_id": "C-B0024-001",
+          "description": "氣候觀測資料-30天",
+          "params": ["station_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_daily_rainfall",
+          "dataset_id": "C-B0025-001",
+          "description": "日雨量資料",
+          "params": ["station_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_monthly_average",
+          "dataset_id": "C-B0027-001",
+          "description": "月平均資料",
+          "params": ["station_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_station_info_manned",
+          "dataset_id": "C-B0074-001",
+          "description": "測站資訊-有人站",
+          "params": ["station_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_station_info_unmanned",
+          "dataset_id": "C-B0074-002",
+          "description": "測站資訊-無人站",
+          "params": ["station_name?"],
+          "read_only": true
+        }
+      ]
+    },
+    {
+      "name": "warning",
+      "label": "警特報",
+      "file": "tools/warning_tools.py",
+      "tools": [
+        {
+          "name": "get_weather_warning_by_county",
+          "dataset_id": "W-C0033-001",
+          "description": "天氣警特報-依縣市",
+          "params": ["location_name?"],
+          "read_only": true
+        },
+        {
+          "name": "get_weather_warning_detail",
+          "dataset_id": "W-C0033-002",
+          "description": "天氣警特報-詳細",
+          "params": [],
+          "read_only": true
+        },
+        {
+          "name": "get_heavy_rain_warning",
+          "dataset_id": "W-C0033-003",
+          "description": "豪（大）雨特報",
+          "params": [],
+          "read_only": true
+        },
+        {
+          "name": "get_cold_warning",
+          "dataset_id": "W-C0033-004",
+          "description": "低溫特報",
+          "params": [],
+          "read_only": true
+        },
+        {
+          "name": "get_heat_warning",
+          "dataset_id": "W-C0033-005",
+          "description": "高溫資訊",
+          "params": [],
+          "read_only": true
+        },
+        {
+          "name": "get_typhoon_warning",
+          "dataset_id": "W-C0034-001",
+          "description": "颱風警報",
+          "params": [],
+          "read_only": true
+        },
+        {
+          "name": "get_tropical_cyclone_track",
+          "dataset_id": "W-C0034-005",
+          "description": "熱帶氣旋路徑",
+          "params": [],
+          "read_only": true
+        }
+      ]
+    },
+    {
+      "name": "numerical",
+      "label": "數值預報",
+      "file": "tools/numerical_tools.py",
+      "tools": [
+        {
+          "name": "get_heat_injury_index",
+          "dataset_id": "M-A0085-001",
+          "description": "熱傷害指數",
+          "params": ["location_name?"],
+          "read_only": true
+        }
+      ]
+    },
+    {
+      "name": "astronomy",
+      "label": "天文",
+      "file": "tools/astronomy_tools.py",
+      "tools": [
+        {
+          "name": "get_sunrise_sunset",
+          "dataset_id": "A-B0062-001",
+          "description": "日出日沒",
+          "params": ["county_name?", "date?"],
+          "read_only": true
+        },
+        {
+          "name": "get_moonrise_moonset",
+          "dataset_id": "A-B0063-001",
+          "description": "月出月沒",
+          "params": ["county_name?", "date?"],
+          "read_only": true
+        }
+      ]
+    }
+  ]
+}
