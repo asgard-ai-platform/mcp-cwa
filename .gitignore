@@ -16,9 +16,6 @@ venv/
 # Environment variables（絕不 commit 真實密鑰）
 .env
 
-# Mock 測試（開發用，不進 repo）
-_tests/
-
 # Claude Code local state
 .claude/*.md
 .claude/*.local.*
