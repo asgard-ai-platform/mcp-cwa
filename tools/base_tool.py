@@ -8,11 +8,38 @@ import os
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
+import ssl
 import time
 
 import requests
+import urllib3
+from requests.adapters import HTTPAdapter
 
 from config.settings import get_url, get_auth_params
+
+# CWA 伺服器憑證缺少 Subject Key Identifier，Python 3.13+ 的 ssl 模組
+# 即使 verify=False 也會在 handshake 階段拒絕。透過自訂 SSL context 繞過。
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+
+class _CWAAdapter(HTTPAdapter):
+    """Skip SSL certificate verification for CWA endpoints.
+
+    CWA server cert is missing Subject Key Identifier — Python 3.13's
+    ssl module rejects it even with verify=False.  We build the context
+    from scratch so the stricter create_urllib3_context() is never called.
+    """
+
+    def init_poolmanager(self, *args, **kwargs):
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        kwargs["ssl_context"] = ctx
+        return super().init_poolmanager(*args, **kwargs)
+
+
+_session = requests.Session()
+_session.mount("https://", _CWAAdapter())
 
 
 def _is_set(value):
@@ -53,4 +80,4 @@ def api_get(dataset_id, params=None):
     query["format"] = "JSON"
     if params:
         query.update(params)
-    return _retry_request(lambda: requests.get(url, params=query, timeout=60))
+    return _retry_request(lambda: _session.get(url, params=query, timeout=60))

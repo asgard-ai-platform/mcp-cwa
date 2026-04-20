@@ -27,6 +27,9 @@ tools/astronomy_tools.py    — 2 tools（天文）
 # 測試連線
 CWA_API_KEY=xxx python scripts/auth/test_connection.py
 
+# E2E 測試（需要真實 API key）
+CWA_API_KEY=xxx python tests/test_all_tools.py
+
 # 啟動 server
 CWA_API_KEY=xxx python mcp_server.py
 

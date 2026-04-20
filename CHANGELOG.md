@@ -15,5 +15,4 @@
 - 80 API endpoints registered in config/settings.py
 - `_spec/api-tools-list.md` — full API endpoint inventory
 - `_spec/tool-manifest.json` — structured tool manifest
-- Unit tests (14 cases) with mock-based validation
 - E2E tests (36/36 pass) with real CWA API key
