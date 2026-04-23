@@ -1,6 +1,17 @@
 # mcp-cwa
 
+[![PyPI version](https://img.shields.io/pypi/v/mcp-cwa)](https://pypi.org/project/mcp-cwa/)
+[![Python](https://img.shields.io/pypi/pyversions/mcp-cwa)](https://pypi.org/project/mcp-cwa/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub release](https://img.shields.io/github/v/release/asgard-ai-platform/mcp-cwa)](https://github.com/asgard-ai-platform/mcp-cwa/releases)
+[![Publish to PyPI](https://github.com/asgard-ai-platform/mcp-cwa/actions/workflows/publish.yml/badge.svg)](https://github.com/asgard-ai-platform/mcp-cwa/actions/workflows/publish.yml)
+[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
+
 MCP server for CWA (中央氣象署, Central Weather Administration) Open Data API. Provides 36 read-only tools across 7 weather data categories for AI agents such as Claude.
+
+[繁體中文](README.zh-TW.md)
+
+Part of the [Asgard AI Platform](https://github.com/asgard-ai-platform) open-source ecosystem.
 
 ## Features
 
@@ -22,6 +33,21 @@ MCP server for CWA (中央氣象署, Central Weather Administration) Open Data A
 | Astronomy (天文) | 2 | Sunrise/sunset, moonrise/moonset |
 
 ## Quick Start
+
+### Install from PyPI
+
+```bash
+pip install mcp-cwa
+```
+
+### Or clone and install locally
+
+```bash
+git clone https://github.com/asgard-ai-platform/mcp-cwa.git
+cd mcp-cwa
+uv venv && source .venv/bin/activate
+uv pip install -e .
+```
 
 ### Claude Desktop / Claude Code
 
@@ -73,10 +99,7 @@ Agent: [calls get_sunrise_sunset(county_name="高雄市", date="2025-04-16")]
 uv venv && source .venv/bin/activate
 uv pip install -e .
 
-# Run unit tests (no API key needed)
-python3 -m pytest _tests/test_tools_mock.py -v
-
-# Run E2E tests
+# Run E2E tests (requires real API key)
 CWA_API_KEY=CWA-xxx python3 tests/test_all_tools.py
 ```
 

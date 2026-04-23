@@ -1,6 +1,17 @@
 # mcp-cwa
 
+[![PyPI version](https://img.shields.io/pypi/v/mcp-cwa)](https://pypi.org/project/mcp-cwa/)
+[![Python](https://img.shields.io/pypi/pyversions/mcp-cwa)](https://pypi.org/project/mcp-cwa/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub release](https://img.shields.io/github/v/release/asgard-ai-platform/mcp-cwa)](https://github.com/asgard-ai-platform/mcp-cwa/releases)
+[![Publish to PyPI](https://github.com/asgard-ai-platform/mcp-cwa/actions/workflows/publish.yml/badge.svg)](https://github.com/asgard-ai-platform/mcp-cwa/actions/workflows/publish.yml)
+[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
+
 中央氣象署（CWA）開放資料平臺 MCP Server。提供 36 個唯讀查詢工具，涵蓋 7 大氣象資料分類，供 Claude 等 AI Agent 使用。
+
+[English](README.md)
+
+[Asgard AI Platform](https://github.com/asgard-ai-platform) 開源生態系的一部分。
 
 ## 功能特色
 
@@ -22,6 +33,21 @@
 | 天文 | 2 | 日出日沒、月出月沒 |
 
 ## 快速開始
+
+### 從 PyPI 安裝
+
+```bash
+pip install mcp-cwa
+```
+
+### 或 clone 並本地安裝
+
+```bash
+git clone https://github.com/asgard-ai-platform/mcp-cwa.git
+cd mcp-cwa
+uv venv && source .venv/bin/activate
+uv pip install -e .
+```
 
 ### Claude Desktop / Claude Code
 
@@ -76,10 +102,7 @@ Agent: [呼叫 get_township_forecast_3day(county="基隆市")]
 uv venv && source .venv/bin/activate
 uv pip install -e .
 
-# 執行單元測試（不需 API key）
-python3 -m pytest _tests/test_tools_mock.py -v
-
-# 執行端對端測試
+# 執行端對端測試（需真實 API key）
 CWA_API_KEY=CWA-xxx python3 tests/test_all_tools.py
 ```
 

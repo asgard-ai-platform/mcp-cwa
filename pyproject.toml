@@ -20,8 +20,9 @@ dependencies = ["requests", "mcp>=1.6", "pydantic"]
 
 [project.urls]
 Homepage = "https://github.com/asgard-ai-platform/mcp-cwa"
-Repository = "https://github.com/asgard-ai-platform/mcp-cwa"
+Source = "https://github.com/asgard-ai-platform/mcp-cwa"
 Issues = "https://github.com/asgard-ai-platform/mcp-cwa/issues"
+PyPI = "https://pypi.org/project/mcp-cwa/"
 
 [build-system]
 requires = ["setuptools>=68.0"]
