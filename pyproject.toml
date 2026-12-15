@@ -1,6 +1,6 @@
 [project]
 name = "mcp-cwa"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server for CWA (中央氣象署) open data API — 36 tools across 7 weather data categories"
 readme = "README.md"
 license = {text = "MIT"}
@@ -16,7 +16,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Software Development :: Libraries",
 ]
-dependencies = ["requests", "mcp>=1.6", "pydantic"]
+dependencies = ["requests", "mcp>=1.6,<2", "pydantic"]
 
 [project.urls]
 Homepage = "https://github.com/asgard-ai-platform/mcp-cwa"
