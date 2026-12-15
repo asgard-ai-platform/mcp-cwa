@@ -20,27 +20,90 @@
 - **22 縣市對應表** 可查詢鄉鎮級天氣預報
 - 所有工具皆為唯讀（`readOnlyHint=True`）
 
-## 資料分類
+## 工具（36）
 
-| 分類 | 工具數 | 說明 |
-|------|--------|------|
-| 預報 | 9 | 36小時、3天、1週天氣預報；鄉鎮預報；潮汐；低溫傷害；溫差 |
-| 觀測 | 7 | 氣象站、雨量、10分鐘觀測、紫外線指數、臭氧、海象 |
-| 地震海嘯 | 5 | 海嘯資訊、顯著/小區域有感地震報告（中/英） |
-| 氣候 | 5 | 30天觀測、日雨量、月平均、測站資訊 |
-| 天氣警特報 | 7 | 依縣市警特報、豪大雨、低溫、高溫、颱風、熱帶氣旋 |
-| 數值預報 | 1 | 熱傷害指數 |
-| 天文 | 2 | 日出日沒、月出月沒 |
+所有工具皆為唯讀，依 7 大 CWA 開放資料分類分組：
+
+### 預報（9）
+
+| 工具 | 說明 |
+|------|------|
+| `get_weather_forecast_36h` | 36 小時天氣預報，可依縣市與天氣要素篩選 |
+| `get_township_forecast_3day` | 指定縣市的鄉鎮 3 天預報 |
+| `get_township_forecast_1week` | 指定縣市的鄉鎮 1 週預報 |
+| `get_all_township_forecast` | 全臺鄉鎮預報（資料量大，請以 location_name 篩選） |
+| `get_tidal_forecast` | 依測站與時間範圍查詢潮汐預報 |
+| `get_cold_injury_forecast_5day` | 5 天低溫傷害風險預報 |
+| `get_cold_injury_forecast_72h` | 72 小時低溫傷害風險預報 |
+| `get_temp_diff_forecast_5day` | 5 天日夜溫差預報 |
+| `get_temp_diff_forecast_72h` | 72 小時日夜溫差預報 |
+
+### 觀測（7）
+
+| 工具 | 說明 |
+|------|------|
+| `get_weather_observation` | 目前天氣觀測（溫度、濕度、風、氣壓） |
+| `get_rainfall_observation` | 自動雨量站的即時累積雨量 |
+| `get_weather_observation_10min` | 每 10 分鐘更新的目前天氣觀測 |
+| `get_uv_index` | 紫外線指數觀測與曝曬等級 |
+| `get_ozone_observation` | 臭氧濃度觀測 |
+| `get_marine_observation_48h` | 過去 48 小時海象觀測（浪高、風、海溫） |
+| `get_marine_observation_30day` | 過去 30 天海象觀測 |
+
+### 地震海嘯（5）
+
+| 工具 | 說明 |
+|------|------|
+| `get_tsunami_info` | 海嘯警報與相關資訊 |
+| `get_significant_earthquake` | 顯著有感地震報告（震央、深度、規模、各地震度） |
+| `get_significant_earthquake_en` | 顯著地震報告（英文） |
+| `get_local_earthquake` | 小區域有感地震報告（規模較小） |
+| `get_local_earthquake_en` | 小區域有感地震報告（英文） |
+
+### 氣候（5）
+
+| 工具 | 說明 |
+|------|------|
+| `get_climate_observation_30day` | 過去 30 天氣候觀測（每日溫度、雨量、日照） |
+| `get_daily_rainfall` | 各測站每日累積雨量 |
+| `get_monthly_average` | 各測站月平均溫度、雨量等統計 |
+| `get_station_info_manned` | 有人氣象站基本資料（代碼、名稱、座標、海拔） |
+| `get_station_info_unmanned` | 無人自動氣象站基本資料 |
+
+### 天氣警特報（7）
+
+| 工具 | 說明 |
+|------|------|
+| `get_weather_warning_by_county` | 依縣市查詢目前生效的天氣警特報 |
+| `get_weather_warning_detail` | 完整警特報內容與影響區域 |
+| `get_heavy_rain_warning` | 豪雨／大豪雨特報 |
+| `get_cold_warning` | 低溫特報與影響區域 |
+| `get_heat_warning` | 高溫資訊與影響區域 |
+| `get_typhoon_warning` | 颱風警報（內容、預測路徑、影響區域） |
+| `get_tropical_cyclone_track` | 目前熱帶氣旋的路徑預報 |
+
+### 數值預報（1）
+
+| 工具 | 說明 |
+|------|------|
+| `get_heat_injury_index` | 熱傷害指數預報 |
+
+### 天文（2）
+
+| 工具 | 說明 |
+|------|------|
+| `get_sunrise_sunset` | 依縣市查詢日出、日沒與曙暮光時間 |
+| `get_moonrise_moonset` | 依縣市查詢月出、月沒時間與月相 |
 
 ## 快速開始
 
-### 從 PyPI 安裝
+### 安裝
 
 ```bash
 pip install mcp-cwa
 ```
 
-### 或 clone 並本地安裝
+或 clone 後在本機安裝：
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-cwa.git
@@ -49,24 +112,30 @@ uv venv && source .venv/bin/activate
 uv pip install -e .
 ```
 
-### Claude Desktop / Claude Code
+### 搭配 Claude Code 使用
 
-將以下設定加入 MCP 設定檔：
+```bash
+claude mcp add --transport stdio cwa -e CWA_API_KEY=your-api-key -- mcp-cwa
+```
+
+### 搭配 Claude Desktop 使用
+
+加入 `claude_desktop_config.json`：
 
 ```json
 {
   "mcpServers": {
     "mcp-cwa": {
-      "command": "python3",
-      "args": ["mcp_server.py"],
-      "cwd": "/path/to/mcp-cwa",
+      "command": "mcp-cwa",
       "env": {
-        "CWA_API_KEY": "CWA-你的授權碼"
+        "CWA_API_KEY": "your-api-key"
       }
     }
   }
 }
 ```
+
+若改從本機 clone 執行，請使用 `"command": "python3"`、`"args": ["mcp_server.py"]` 與 `"cwd": "/path/to/mcp-cwa"`。
 
 ### 取得 API Key
 
